@@ -1,0 +1,18 @@
+#!/bin/sh
+. .profile
+. ".$1"
+. .helm
+
+mkdir -p "$LOC"
+
+ssh -C "$FIGHTER_PLACE" \
+  "tar --format=ustar -cf - --exclude=./station-node.tmbundle --exclude=./.build --exclude=./node_modules -C '$FIGHTER_HOME' ." \
+  | tar -xvf - -C "$LOC"
+
+status=$?
+
+if [ "$status" -eq 0 ]; then
+    echo "Transfer finished."
+else
+    echo "Transfer failed: $status"
+fi
