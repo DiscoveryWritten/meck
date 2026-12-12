@@ -1,0 +1,13 @@
+#!/bin/sh
+# fight [NAME]: come into the helm as a mechanic, whole bundle or not at all. a-Shell's ssh expands
+# no ${VAR} and sends no environment, so the join is written out here, in dash, and the mechanic
+# rides on loop join's command line as the device it comes in as. Prefix F (the refit) leaves with
+# 75 and this comes straight back at the window's size now; any other end is the end.
+. ./.profile
+. ./.mechanic
+mechanic "${1:-${MECHANIC:-}}" || exit 1
+while :; do
+    ssh -o "RemoteCommand=$HEART join notes device=$MECHANIC" helm
+    status=$?
+    [ $status -eq 75 ] || exit $status
+done

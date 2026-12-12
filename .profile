@@ -3,7 +3,7 @@
 #source .autuonomy
 
 export PATH="$PATH:bin"
-alias .='source'
+command -v source >/dev/null 2>&1 && alias .='source'
 alias ls='ls -Gfh'
 alias ll='ls -Gfhl'
 alias la='ls -Gfhla'
@@ -11,7 +11,6 @@ alias lll='ls -Gfhla@O'
 
 export LOC=fighter
 export BASE="$LOC/.fighter"
-export MECHANIC_KEY="x-some-shortcuts-thing://you.discoverywritten.com/API_KEY"
 export PS1='\033[36m$MECK\033[m '
 
 export FIGHTER_PLACE="station"
@@ -22,4 +21,3 @@ export HEART="$FIGHTER_HOME/macos/heart/loop"
 export FIGHTER_AT="$FIGHTER_PLACE:$HEART"
 
 alias git='ssh station git'
-alias fight='ssh -t helm $HEART" join "$MECK"'

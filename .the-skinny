@@ -1,3 +1,4 @@
 #!/bin/sh
 export MECK="∫"
-export MECHANIC="$0"
+export MECHANIC="the-skinny"
+export MECHANIC_KEY="x-some-shortcuts-thing://you.discoverywritten.com/API_KEY"

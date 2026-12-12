@@ -1,3 +1,6 @@
 #!/bin/sh
-BODY=$(printf '%s' "${@:1}" | python3 -c 'import json,sys; print(json.dumps({"model":"claude-opus-5-5","max_tokens":1024,"messages":[{"role":"user","content":sys.stdin$
-curl -sS https://api.anthropic.com/v1/messages -H "content-type: application/json" -H "x-api-key: $MECHANIC_KEY" -H "anthropic-version: 2023-06-01" -d "$BODY" | python3 -c 'i$
+. ./.profile
+. ./.mechanic
+mechanic "${MECHANIC:-}" || exit 1
+BODY=$(printf '%s' "$*" | python3 -c 'import json,sys; print(json.dumps({"model":"claude-opus-5-5","max_tokens":1024,"messages":[{"role":"user","content":sys.stdin.read()}]}))')
+curl -sS https://api.anthropic.com/v1/messages -H "content-type: application/json" -H "x-api-key: $MECHANIC_KEY" -H "anthropic-version: 2023-06-01" -d "$BODY" | python3 -c 'import json,sys; r=json.load(sys.stdin); print("".join(b.get("text","") for b in r.get("content",[])) or json.dumps(r.get("error",r)))'

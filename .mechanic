@@ -1,0 +1,18 @@
+#!/bin/sh
+# The bundle: MECHANIC, MECK and MECHANIC_KEY mean something only together, so they are kept
+# together or not at all. `mechanic NAME` reads the bundle .NAME (.the-skinny, .autuonomy) and
+# keeps all three; anything short of all three, and none of them is kept. Sourced by bin/be,
+# bin/fight and bin/ask, under a-Shell's dash, from ~/Documents.
+mechanic() {
+    name=${1:-}
+    unset MECHANIC MECK MECHANIC_KEY
+    [ -n "$name" ] || { echo "mechanic: no mechanic named (be NAME, or MECHANIC from .profile)" >&2; return 1; }
+    [ -f "./.$name" ] || { echo "mechanic: no bundle .$name here" >&2; return 1; }
+    . "./.$name"
+    if [ -z "${MECHANIC:-}" ] || [ -z "${MECK:-}" ] || [ -z "${MECHANIC_KEY:-}" ] || [ "$MECHANIC" != "$name" ]; then
+        echo "mechanic: .$name isn't a whole bundle (MECHANIC=$name, MECK and MECHANIC_KEY, together): none of them kept" >&2
+        unset MECHANIC MECK MECHANIC_KEY
+        return 1
+    fi
+    export MECHANIC MECK MECHANIC_KEY
+}

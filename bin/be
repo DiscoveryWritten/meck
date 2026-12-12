@@ -1,7 +1,8 @@
 #!/bin/sh
-. .profile
-. ".$1"
-. .helm
+. ./.profile
+. ./.mechanic
+mechanic "${1:-${MECHANIC:-}}" || exit 1
+. ./.helm
 
 mkdir -p "$LOC"
 
