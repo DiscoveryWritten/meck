@@ -1,3 +1,3 @@
 #!/bin/sh
 BODY=$(printf '%s' "${@:1}" | python3 -c 'import json,sys; print(json.dumps({"model":"claude-opus-5-5","max_tokens":1024,"messages":[{"role":"user","content":sys.stdin$
-curl -sS https://api.anthropic.com/v1/messages -H "content-type: application/json" -H "x-api-key: $MECK_KEY" -H "anthropic-version: 2023-06-01" -d "$BODY" | python3 -c 'i$
+curl -sS https://api.anthropic.com/v1/messages -H "content-type: application/json" -H "x-api-key: $MECHANIC_KEY" -H "anthropic-version: 2023-06-01" -d "$BODY" | python3 -c 'i$
