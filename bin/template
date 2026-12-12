@@ -1,0 +1,17 @@
+#!/bin/sh
+# template SRC [DEST]: SRC with each ${NAME} filled from the environment, to DEST (or stdout).
+# Here: template .ssh/helm .ssh/helm.rendered, which .ssh/config includes.
+# a-Shell's ssh expands no ${VAR}, so this is the step that does, in dash, before ssh runs.
+# Every ${NAME} in SRC must be set, or nothing is written.
+[ -f "${1:-}" ] || { echo "usage: template SRC [DEST]" >&2; exit 2; }
+out=$(awk '
+    { line = $0; done = ""
+      while (match(line, /\$\{[A-Za-z_][A-Za-z0-9_]*\}/)) {
+          name = substr(line, RSTART + 2, RLENGTH - 3)
+          if (!(name in ENVIRON) || ENVIRON[name] == "") { printf "template: %s is not set (line %d)\n", name, NR > "/dev/stderr"; bad = 1 }
+          done = done substr(line, 1, RSTART - 1) ENVIRON[name]
+          line = substr(line, RSTART + RLENGTH)
+      }
+      print done line }
+    END { exit bad }' "$1") || { echo "template: $1 not written" >&2; exit 1; }
+if [ -n "${2:-}" ]; then printf '%s\n' "$out" > "$2.tmp" && mv "$2.tmp" "$2"; else printf '%s\n' "$out"; fi
