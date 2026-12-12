@@ -1,0 +1,4 @@
+#!/bin/sh
+export OPERATOR=autumn
+export CONTINENT=100.67.158.97
+export HEART="ANTIBODY/station-node/library/tiliv/fighter/macos/heart/loop"
